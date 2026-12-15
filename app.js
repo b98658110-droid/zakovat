@@ -1,9 +1,9 @@
 {
 const SUBJ={math:'Математика',phys:'Физика',chem:'Химия',bio:'Биология',geo:'География',hist:'История',art:'Культура',logic:'Логика'};
-const ABC='АБВГ', KEY='zakovat-quiz', $=id=>document.getElementById(id), app=$('app');
+const ABC='АБВГ', KEY='zakovat-board', $=id=>document.getElementById(id), app=$('app');
 const ALL=QUESTIONS.map((_,i)=>i);
 // mode: solve (отвечать на экране) или flip (листать, ответы на бумаге)
-let st={view:'start',mode:'solve',set:ALL,pos:0,ans:{}};
+let st={view:'start',mode:'flip',set:ALL,pos:0,ans:{}};
 try{ // восстановить прогресс, если он не повреждён
   const v=JSON.parse(localStorage.getItem(KEY));
   if(v&&Array.isArray(v.set)&&v.set.length&&v.set.every(i=>QUESTIONS[i])&&v.set[v.pos]!==undefined&&v.ans&&['start','quiz','result','answers'].includes(v.view)&&['solve','flip'].includes(v.mode)) st=v;
@@ -19,11 +19,10 @@ const views={
     return `<section class="start"><div class="intro"><h1>Zakovat</h1>
       <p>${QUESTIONS.length} вопросов о природе, истории, географии и логике: от Мараканды до утконоса.</p>
       <div class="modes">
-        <button data-do="solve"><b>Отвечать на экране</b><span>Сразу видно, верно или нет, с пояснением</span>${ARROW}</button>
-        <button data-do="flip"><b>Листать вопросы</b><span>Ответы записываем на бумаге</span>${ARROW}</button>
+        <button data-do="flip"><b>Начать викторину</b><span>Листаем вопросы, команды пишут ответы на бумаге</span>${ARROW}</button>
       </div>
       ${going?`<button class="link" data-do="resume">Продолжить с вопроса ${QUESTIONS[st.set[st.pos]].n}</button>`:''}</div>
-      <div class="wall" aria-hidden="true">${[['hist','Z'],['geo','?'],['bio','АБВГ'],['math','20'],['logic','!']].map(([s,t])=>`<div data-s="${s}"><b>${t}</b></div>`).join('')}</div></section>`;
+      <div class="wall" aria-hidden="true">${[['hist','Z'],['geo','?'],['bio','А Б<br>В Г'],['math','20'],['logic','!']].map(([s,t])=>`<div data-s="${s}"><b>${t}</b></div>`).join('')}</div></section>`;
   },
   quiz(){
     const i=st.set[st.pos],q=QUESTIONS[i],n=st.pos+1,last=n===st.set.length;
